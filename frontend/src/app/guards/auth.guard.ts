@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = () => {
   if (isAuthenticated) {
     return true
   } else {
-    router.navigateByUrl('/login')
+    router.navigateByUrl('/user-dashboard')
     return false
   }
 }

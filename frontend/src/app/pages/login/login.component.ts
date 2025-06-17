@@ -47,7 +47,7 @@ export class LoginComponent implements OnInit, OnDestroy {
           })
         )
         .subscribe(() => {
-          this.router.navigate(['/'])
+          this.router.navigate(['/organizer-dashboard'])
         })
     }
   }

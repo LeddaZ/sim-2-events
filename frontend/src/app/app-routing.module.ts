@@ -9,6 +9,11 @@ import { adminGuard } from './guards/admin.guard'
 const routes: Routes = [
   {
     path: '',
+    redirectTo: '/organizer-dashboard',
+    pathMatch: 'full'
+  },
+  {
+    path: 'organizer-dashboard',
     canActivate: [authGuard, adminGuard],
     component: EventListComponent
   },
@@ -19,6 +24,10 @@ const routes: Routes = [
   {
     path: 'register',
     component: RegisterComponent
+  },
+  {
+    path: '**',
+    redirectTo: '/organizer-dashboard'
   }
 ]
 
