@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { TodoModalComponent } from './todo-modal.component'
+import { EventItemComponent } from './event-item.component'
 
-describe('TodoModalComponent', () => {
-  let component: TodoModalComponent
-  let fixture: ComponentFixture<TodoModalComponent>
+describe('EventItemComponent', () => {
+  let component: EventItemComponent
+  let fixture: ComponentFixture<EventItemComponent>
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TodoModalComponent]
+      declarations: [EventItemComponent]
     }).compileComponents()
 
-    fixture = TestBed.createComponent(TodoModalComponent)
+    fixture = TestBed.createComponent(EventItemComponent)
     component = fixture.componentInstance
     fixture.detectChanges()
   })

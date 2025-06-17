@@ -1,35 +1,35 @@
 import { NgModule } from '@angular/core'
 import { BrowserModule } from '@angular/platform-browser'
 
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http'
+import { FormsModule, ReactiveFormsModule } from '@angular/forms'
+import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap'
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
-import { TodoItemComponent } from './components/todo-item/todo-item.component'
-import { TodoListComponent } from './pages/todo-list/todo-list.component'
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http'
-import { TodoSourceService } from './services/todo-source.service'
-import { FormsModule, ReactiveFormsModule } from '@angular/forms'
-import { FooterComponent } from './components/footer/footer.component'
-import { TodoModalComponent } from './components/todo-modal/todo-modal.component'
-import { NgbDatepickerModule } from '@ng-bootstrap/ng-bootstrap'
 import { DatepickerComponent } from './components/datepicker/datepicker.component'
-import { LoginComponent } from './pages/login/login.component'
-import { AuthInterceptor } from './utils/auth.interceptor'
-import { IfAuthenticatedDirective } from './directives/if-authenticated.directive'
-import { AssignModalComponent } from './components/assign-modal/assign-modal.component'
+import { EditEventModalComponent } from './components/edit-event-modal/edit-event-modal.component'
+import { EventItemComponent } from './components/event-item/event-item.component'
+import { EventModalComponent } from './components/event-modal/event-modal.component'
+import { FooterComponent } from './components/footer/footer.component'
 import { NavbarComponent } from './components/navbar/navbar.component'
+import { IfAuthenticatedDirective } from './directives/if-authenticated.directive'
+import { LoginComponent } from './pages/login/login.component'
+import { EventListComponent } from './pages/organizer/event-list/event-list.component'
 import { RegisterComponent } from './pages/register/register.component'
+import { EventSourceService } from './services/event-source.service'
+import { AuthInterceptor } from './utils/auth.interceptor'
 
 @NgModule({
   declarations: [
     AppComponent,
-    TodoItemComponent,
-    TodoListComponent,
+    EventItemComponent,
+    EventListComponent,
     FooterComponent,
-    TodoModalComponent,
+    EventModalComponent,
     DatepickerComponent,
     LoginComponent,
     IfAuthenticatedDirective,
-    AssignModalComponent,
+    EditEventModalComponent,
     NavbarComponent,
     RegisterComponent
   ],
@@ -43,7 +43,7 @@ import { RegisterComponent } from './pages/register/register.component'
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
-    TodoSourceService
+    EventSourceService
   ],
   bootstrap: [AppComponent]
 })

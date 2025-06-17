@@ -43,7 +43,7 @@ export class EventService {
     }
 
     Object.assign(existing, {
-      name: newName,
+      title: newName,
       date: newDate,
       description: newDescription
     })

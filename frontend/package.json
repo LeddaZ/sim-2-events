@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "author": "Leonardo Ledda",
   "scripts": {
-    "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",

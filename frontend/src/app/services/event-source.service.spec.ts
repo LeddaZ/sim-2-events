@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing'
 
-import { TodoSourceService } from './todo-source.service'
+import { EventSourceService } from './event-source.service'
 
-describe('TodoSourceService', () => {
-  let service: TodoSourceService
+describe('EventSourceService', () => {
+  let service: EventSourceService
 
   beforeEach(() => {
     TestBed.configureTestingModule({})
-    service = TestBed.inject(TodoSourceService)
+    service = TestBed.inject(EventSourceService)
   })
 
   it('should be created', () => {

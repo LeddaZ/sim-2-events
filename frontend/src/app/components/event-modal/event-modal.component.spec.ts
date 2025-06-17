@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { AssignModalComponent } from './assign-modal.component'
+import { EventModalComponent } from './event-modal.component'
 
-describe('AssignModalComponent', () => {
-  let component: AssignModalComponent
-  let fixture: ComponentFixture<AssignModalComponent>
+describe('EventModalComponent', () => {
+  let component: EventModalComponent
+  let fixture: ComponentFixture<EventModalComponent>
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AssignModalComponent]
+      declarations: [EventModalComponent]
     }).compileComponents()
 
-    fixture = TestBed.createComponent(AssignModalComponent)
+    fixture = TestBed.createComponent(EventModalComponent)
     component = fixture.componentInstance
     fixture.detectChanges()
   })

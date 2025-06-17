@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing'
 
-import { TodoListComponent } from './todo-list.component'
+import { EventListComponent } from './event-list.component'
 
-describe('TodoListComponent', () => {
-  let component: TodoListComponent
-  let fixture: ComponentFixture<TodoListComponent>
+describe('EventListComponent', () => {
+  let component: EventListComponent
+  let fixture: ComponentFixture<EventListComponent>
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TodoListComponent]
+      declarations: [EventListComponent]
     }).compileComponents()
 
-    fixture = TestBed.createComponent(TodoListComponent)
+    fixture = TestBed.createComponent(EventListComponent)
     component = fixture.componentInstance
     fixture.detectChanges()
   })
