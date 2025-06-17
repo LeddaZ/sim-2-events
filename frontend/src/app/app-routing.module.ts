@@ -4,11 +4,12 @@ import { authGuard } from './guards/auth.guard'
 import { LoginComponent } from './pages/login/login.component'
 import { EventListComponent } from './pages/organizer/event-list/event-list.component'
 import { RegisterComponent } from './pages/register/register.component'
+import { adminGuard } from './guards/admin.guard'
 
 const routes: Routes = [
   {
     path: '',
-    canActivate: [authGuard],
+    canActivate: [authGuard, adminGuard],
     component: EventListComponent
   },
   {

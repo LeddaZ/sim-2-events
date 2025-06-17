@@ -8,7 +8,7 @@ import { User } from '../entities/user.entity'
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private _currentUser$ = new BehaviorSubject<User | null>(null)
+  private _currentUser$ = new BehaviorSubject<User | null | undefined>(undefined)
 
   currentUser$ = this._currentUser$.asObservable()
 
@@ -17,10 +17,10 @@ export class AuthService {
     private http: HttpClient,
     private router: Router
   ) {
-    this.fetchUser()
+    this.fetchUserOnLoad()
   }
 
-  isLoggedIn() {
+  isLoggedIn(): boolean {
     return this.jwtSrv.hasToken()
   }
 
@@ -31,8 +31,10 @@ export class AuthService {
         token: string
       }>(`${environment.apiUrl}/api/login`, { username, password })
       .pipe(
-        tap((res) => this.jwtSrv.setToken(res.token)),
-        tap((res) => this._currentUser$.next(res.user)),
+        tap((res) => {
+          this.jwtSrv.setToken(res.token)
+          this._currentUser$.next(res.user)
+        }),
         map((res) => res.user)
       )
   }
@@ -53,9 +55,20 @@ export class AuthService {
     this.router.navigate(['/login'])
   }
 
-  private fetchUser() {
-    this.http
-      .get<User>(`${environment.apiUrl}/api/users/me`)
-      .subscribe((user) => this._currentUser$.next(user))
+  private fetchUserOnLoad() {
+    if (!this.isLoggedIn()) {
+      this._currentUser$.next(null)
+      return
+    }
+
+    this.http.get<User>(`${environment.apiUrl}/api/users/me`).subscribe({
+      next: (user) => {
+        this._currentUser$.next(user)
+      },
+      error: () => {
+        this.jwtSrv.removeToken()
+        this._currentUser$.next(null)
+      }
+    })
   }
 }

@@ -7,7 +7,7 @@ import { User } from '../../entities/user.entity'
   templateUrl: './navbar.component.html'
 })
 export class NavbarComponent {
-  @Input() user: User | null = null
+  @Input() user: User | null | undefined = null
 
   @Output() logoutEvent = new EventEmitter<void>()
 
