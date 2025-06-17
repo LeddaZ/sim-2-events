@@ -46,4 +46,10 @@ export class EventListComponent implements OnInit, OnDestroy {
         this._events$.next()
       })
   }
+
+  delEvent(id: string) {
+    this.eventSrv.remove(id).subscribe(() => {
+      this._events$.next()
+    })
+  }
 }

@@ -30,4 +30,8 @@ export class EventSourceService {
       newDescription: description // Changed from newDescription
     })
   }
+
+  remove(id: string): Observable<Event> {
+    return this.http.delete<Event>(`${environment.apiUrl}/api/events/${id}`)
+  }
 }

@@ -23,6 +23,7 @@
     <app-event-item
       *ngFor="let event of events$ | async"
       [event]="event"
-      (editEvent)="updateEvent($event)"></app-event-item>
+      (editEvent)="updateEvent($event)"
+      (delEvent)="delEvent($event)"></app-event-item>
   </div>
 </div>

@@ -12,10 +12,15 @@ export class EventItemComponent {
   event!: Event
 
   @Output() editEvent = new EventEmitter<[string, string, string, string]>()
+  @Output() delEvent = new EventEmitter<string>()
 
   constructor(protected eventSrv: EventSourceService) {}
 
   onEditEvent(eventData: [string, string, string, string]) {
     this.editEvent.emit(eventData)
+  }
+
+  del(eventData: string) {
+    this.delEvent.emit(eventData)
   }
 }

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core'
+import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { EventSourceService } from '../../services/event-source.service'
 import { Event } from '../../entities/event.entity'
 
@@ -6,7 +6,7 @@ import { Event } from '../../entities/event.entity'
   selector: 'app-edit-event-modal',
   templateUrl: './edit-event-modal.component.html'
 })
-export class EditEventModalComponent implements OnInit {
+export class EditEventModalComponent {
   minDate = Date()
   title!: string
   description!: string
@@ -18,12 +18,6 @@ export class EditEventModalComponent implements OnInit {
 
   constructor(protected eventSrv: EventSourceService) {}
 
-  ngOnInit() {
-    this.title = this.event.title
-    this.description = this.event.description
-    this.date = this.event.date
-  }
-
   edit() {
     this.editEvent.emit([this.event.id, this.title, this.description, this.date])
   }
@@ -34,5 +28,7 @@ export class EditEventModalComponent implements OnInit {
 
   reset() {
     this.title = ''
+    this.description = ''
+    this.date = ''
   }
 }
