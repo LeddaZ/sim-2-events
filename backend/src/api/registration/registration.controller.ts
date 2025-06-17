@@ -51,6 +51,10 @@ export const remove = async (
 
 export const update = async (req: Request, res: Response, next: NextFunction) => {
   try {
+    const user = req.user
+    if (!user || user.role !== 'admin') {
+      res.status(403).json({ message: "You don't have permission to perform this action." })
+    }
     const { id } = req.params
     const { newCheckedInState, newCheckInTime } = req.body
     const updated = await registrationService.update(id, newCheckedInState, newCheckInTime)

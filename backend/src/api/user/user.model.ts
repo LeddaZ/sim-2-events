@@ -1,9 +1,11 @@
 import mongoose from 'mongoose'
 import { User as iUser } from './user.entity'
+import { UserRole } from '../../utils/enums'
 
 export const userSchema = new mongoose.Schema<iUser>({
   firstName: String,
-  lastName: String
+  lastName: String,
+  role: { type: String, enum: Object.values(UserRole), default: UserRole.USER, required: true }
 })
 
 userSchema.virtual('fullName').get(function () {

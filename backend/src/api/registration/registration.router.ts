@@ -10,6 +10,6 @@ router.use(isAuthenticated)
 router.get('/', list)
 router.post('/', validate(CreateRegistrationDTO), add)
 router.delete('/:id', remove)
-router.patch('/:id', update)
+router.patch('/:id', validate(CreateRegistrationDTO), update)
 
 export default router

@@ -1,4 +1,5 @@
-import { IsEmail, IsString, IsUrl, Matches, MinLength } from 'class-validator'
+import { IsEmail, IsEnum, IsString, Matches, MinLength } from 'class-validator'
+import { UserRole } from '../../utils/enums'
 
 export class AddUserDTO {
   @IsString()
@@ -16,6 +17,9 @@ export class AddUserDTO {
       'The password must contain at least 1 uppercase letter, 1 lowercase letter, 1 number and a special character, and be at least 8 characters long.'
   })
   password: string
+
+  @IsEnum(UserRole)
+  role: UserRole
 }
 
 export class LoginDTO {
