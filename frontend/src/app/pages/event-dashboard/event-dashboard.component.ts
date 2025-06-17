@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core'
 import { ReplaySubject, Subject, switchMap, takeUntil } from 'rxjs'
-import { EventSourceService } from '../../../services/event-source.service'
+import { EventSourceService } from '../../services/event-source.service'
 
 @Component({
-  selector: 'app-event-list',
-  templateUrl: './event-list.component.html'
+  selector: 'app-event-dashboard',
+  templateUrl: './event-dashboard.component.html'
 })
-export class EventListComponent implements OnInit, OnDestroy {
+export class EventDashboardComponent implements OnInit, OnDestroy {
   showCompleted!: boolean
 
   protected destroyed$ = new Subject<void>()

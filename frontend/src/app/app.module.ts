@@ -13,16 +13,19 @@ import { EventModalComponent } from './components/event-modal/event-modal.compon
 import { FooterComponent } from './components/footer/footer.component'
 import { NavbarComponent } from './components/navbar/navbar.component'
 import { IfAuthenticatedDirective } from './directives/if-authenticated.directive'
+import { EventDashboardComponent } from './pages/event-dashboard/event-dashboard.component'
 import { LoginComponent } from './pages/login/login.component'
-import { EventListComponent } from './pages/organizer/event-list/event-list.component'
 import { RegisterComponent } from './pages/register/register.component'
 import { EventSourceService } from './services/event-source.service'
 import { AuthInterceptor } from './utils/auth.interceptor'
+import { EventListComponent } from './pages/event-list/event-list.component'
+import { EventItemLiteComponent } from './components/event-item-lite/event-item-lite.component'
 
 @NgModule({
   declarations: [
     AppComponent,
     EventItemComponent,
+    EventDashboardComponent,
     EventListComponent,
     FooterComponent,
     EventModalComponent,
@@ -31,7 +34,8 @@ import { AuthInterceptor } from './utils/auth.interceptor'
     IfAuthenticatedDirective,
     EditEventModalComponent,
     NavbarComponent,
-    RegisterComponent
+    RegisterComponent,
+    EventItemLiteComponent
   ],
   imports: [
     BrowserModule,

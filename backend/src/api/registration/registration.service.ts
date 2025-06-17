@@ -7,6 +7,10 @@ export class RegistrationService {
     return await RegistrationModel.find().populate('user').populate('event')
   }
 
+  async listByUserId(userId: string): Promise<Registration[]> {
+    return await RegistrationModel.find({ user: userId }).populate('user').populate('event')
+  }
+
   async add(registration: Partial<Omit<Registration, 'id'>>): Promise<Registration> {
     const newItem = await RegistrationModel.create({
       ...registration

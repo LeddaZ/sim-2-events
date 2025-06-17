@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core'
+import { Component, EventEmitter, Input, Output } from '@angular/core'
 import { Event } from '../../entities/event.entity'
 import { EventSourceService } from '../../services/event-source.service'
 

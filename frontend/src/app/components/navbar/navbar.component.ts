@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core'
-import { UserService } from '../../services/user.service'
 import { User } from '../../entities/user.entity'
 
 @Component({
@@ -11,7 +10,7 @@ export class NavbarComponent {
 
   @Output() logoutEvent = new EventEmitter<void>()
 
-  constructor(protected userSrv: UserService) {}
+  constructor() {}
 
   logout() {
     this.logoutEvent.emit()

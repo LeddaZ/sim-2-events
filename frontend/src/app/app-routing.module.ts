@@ -1,21 +1,27 @@
 import { NgModule } from '@angular/core'
 import { RouterModule, Routes } from '@angular/router'
-import { authGuard } from './guards/auth.guard'
-import { LoginComponent } from './pages/login/login.component'
-import { EventListComponent } from './pages/organizer/event-list/event-list.component'
-import { RegisterComponent } from './pages/register/register.component'
 import { adminGuard } from './guards/admin.guard'
+import { authGuard } from './guards/auth.guard'
+import { EventDashboardComponent } from './pages/event-dashboard/event-dashboard.component'
+import { LoginComponent } from './pages/login/login.component'
+import { RegisterComponent } from './pages/register/register.component'
+import { EventListComponent } from './pages/event-list/event-list.component'
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: '/organizer-dashboard',
+    redirectTo: '/event-dashboard',
     pathMatch: 'full'
   },
   {
-    path: 'organizer-dashboard',
-    canActivate: [authGuard, adminGuard],
+    path: 'event-list',
+    canActivate: [authGuard],
     component: EventListComponent
+  },
+  {
+    path: 'event-dashboard',
+    canActivate: [authGuard, adminGuard],
+    component: EventDashboardComponent
   },
   {
     path: 'login',
@@ -27,7 +33,7 @@ const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '/organizer-dashboard'
+    redirectTo: '/event-dashboard'
   }
 ]
 

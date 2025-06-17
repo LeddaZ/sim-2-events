@@ -14,6 +14,16 @@ export const list = async (_: Request, res: Response, next: NextFunction) => {
   }
 }
 
+export const listByUserId = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { user } = req.body
+    const results = await registrationService.listByUserId(user)
+    res.json(results)
+  } catch (err) {
+    next(err)
+  }
+}
+
 export const add = async (
   req: TypedRequest<CreateRegistrationDTO>,
   res: Response,

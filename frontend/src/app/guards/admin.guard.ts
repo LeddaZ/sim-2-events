@@ -14,7 +14,7 @@ export const adminGuard: CanActivateFn = () => {
       if (user && user.role === 'admin') {
         return true
       } else {
-        router.navigate(['/login'])
+        router.navigate(['/event-list'])
         return false
       }
     })
